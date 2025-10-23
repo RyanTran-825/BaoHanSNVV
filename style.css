@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #001a33 0%, #003d6b 100%);
+  min-height: 100vh;
+  position: relative;
+  color: #fff;
+}
+
+#particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* INTRO SCREEN */
+.intro-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #001a33 0%, #003d6b 100%);
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #4da6ff;
+}
+
+.intro-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #99ccff;
+  letter-spacing: 2px;
+}
+
+.enter-btn {
+  padding: 18px 50px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #fff;
+  background: #0066cc;
+  border: 2px solid #4da6ff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.enter-btn:hover {
+  background: #4da6ff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(77, 166, 255, 0.3);
+}
+
+.enter-btn:active {
+  transform: translateY(-1px);
+}
+
+/* MAIN CONTENT */
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.container.visible {
+  opacity: 1;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 80px;
+  opacity: 0;
+  color: #4da6ff;
+  letter-spacing: 1px;
+}
+
+.poem-container {
+  max-width: 900px;
+  width: 100%;
+}
+
+.poem-line {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  line-height: 2.2;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateX(-30px);
+  color: #e6f2ff;
+  font-weight: 300;
+}
+
+.poem-line.special {
+  font-weight: 500;
+  color: #66b3ff;
+  font-style: italic;
+}
+
+.poem-line.space-before {
+  margin-top: 30px;
+}
+
+.restart-btn {
+  margin-top: 60px;
+  padding: 14px 40px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  background: #0066cc;
+  border: 2px solid #4da6ff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.restart-btn:hover {
+  background: #4da6ff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(77, 166, 255, 0.3);
+}
+
+.restart-btn:active {
+  transform: translateY(-1px);
+}
+
+/* MUSIC CONTROL */
+.music-control {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  z-index: 100;
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 51, 102, 0.8);
+  border-radius: 50%;
+  border: 2px solid rgba(77, 166, 255, 0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.music-control:hover {
+  transform: scale(1.1);
+  border-color: #4da6ff;
+  background: rgba(0, 102, 204, 0.9);
+}
+
+.music-icon {
+  font-size: 1.4rem;
+}
+
+/* INFO BOX */
+.info-box {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(0, 51, 102, 0.9);
+  border: 1px solid rgba(77, 166, 255, 0.3);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 0.85rem;
+  color: #99ccff;
+  max-width: 300px;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.info-box strong {
+  color: #4da6ff;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 20px;
+  }
+
+  .music-control {
+    width: 45px;
+    height: 45px;
+    top: 20px;
+    right: 20px;
+  }
+
+  .music-icon {
+    font-size: 1.2rem;
+  }
+
+  .info-box {
+    font-size: 0.75rem;
+    padding: 10px 14px;
+    max-width: 250px;
+  }
+}
